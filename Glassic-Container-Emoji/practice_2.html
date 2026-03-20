@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .btn1 {
+      border-radius: 10px;
+      background-color: greenyellow;
+      border-radius: 3px;
+      width: 110px;
+      height: 30px;
+      text-align: center;
+      font-size: 16px;
+      border: 1px solid black;
+    }
+    .btn2 {
+      border-radius: 5px;
+      width: 170px;
+      outline: none;
+      height: 30px;
+      text-align: center;
+      font-size: 14px;
+    }
+    
+
+    .btn3 {
+      border-radius: 10px;
+      background-color: greenyellow;
+      border-radius: 3px;
+      width: 150px;
+      height: 30px;
+      text-align: center;
+      font-size: 16px;
+      border: 1px solid black;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+      background-image: repeating-linear-gradient(216deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),repeating-linear-gradient(135deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),repeating-linear-gradient(338deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),linear-gradient(90deg, rgb(247, 125, 77),rgb(127, 74, 152));
+    }
+    .contaier {
+     margin-top:100px;
+      height: 400px;
+      width: 600px;
+      backdrop-filter: blur(0px) saturate(209%);
+      -webkit-backdrop-filter: blur(0px) saturate(209%);
+      background-color: rgba(199, 199, 199, 0.2);
+      border-radius: 12px;
+      border: 3px solid rgba(209, 213, 219, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .circle{
+        height: 70px;
+        width: 70px;
+        border-radius: 50%;
+         backdrop-filter: blur(0px) saturate(209%);
+      -webkit-backdrop-filter: blur(0px) saturate(209%);
+      background-color: rgba(199, 199, 199, 0.2);
+      border: 3px solid rgba(209, 213, 219, 0.18);
+      font-size: 3rem;
+    }
+    .e1{
+        position: relative;
+        top: 230px;
+        right: 500px;
+        animation: SLideMove 1s infinite ease forwards; 
+    }
+    .e2{
+        position: relative;
+        top: 160px;
+        right: 350px;
+         animation: SLideMove 1s infinite ease forwards; 
+    }
+    .e3{
+        position: relative;
+        top: 85px;
+        right: 200px;
+        animation: SLideMove 1s infinite ease forwards;
+    
+    }
+
+     @keyframes SLideMove {
+        0%{
+            transform: translateX(0px);
+            transform: translateY(0px);
+        }
+
+        100%{
+             transform: translateX(-100px);
+             transform: translateY(-50px);
+
+        }
+
+        
+     }
+
+
+
+    .e1:hover{
+        transform: translateX(100px);
+
+
+    }
+  </style>
+  <body>
+    <div class="contaier">
+      <div class="main">
+        <button class="btn1">Add to bag</button>
+        <button class="btn2">
+          <span style="color: red">❤</span>Move to WISHLIST
+        </button>
+        <button class="btn3">Add 1+1 sale item</button>
+      </div>
+      <h3 style="color: white">Your Bag has <span class="ans"></span> items</h3>
+    </div>
+     <div class="emoji">
+        <div class="e1 circle">😍</div>
+        <div class="e2 circle">😎</div>
+        <div class="e3 circle">😋</div>
+        
+     </div>
+   <script src="Practice_2.js"></script>
+  </body>
+</html>

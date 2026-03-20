@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote of the Day</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: serif;
+    }
+    body{
+        background: #bbc6fa;
+    }
+    .quote-box{
+        width: 700px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 40px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px 0px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+    .quote-box h2{
+        font-size: 32px;
+        margin-bottom: 40px;
+        position: relative;
+    }
+    .quote-box h2::after{
+        content: " ";
+        width: 50%;
+        height: 3px;
+        border-radius: 3px;
+        background: rgb(23,124,229);
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translate(-50%);
+    }
+    blockquote{
+        font-size: 26px;
+        font-style: italic;
+        min-height: 110px;
+    }
+    span{
+        font-size: 18px;
+        font-style: normal;
+        margin-top: 20px;
+        display: block;
+        float: right;
+        position: relative;
+    }
+    blockquote::before, blockquote::after{
+        content: '"';
+    }
+    span::before{
+        content: '';
+        width: 20px;
+        height: 2px;
+        background: rgba(23,124,229);
+        position: absolute;
+        top: 50%;
+        left: -30px;
+    }
+    .quote-box div{
+        width: 100%;
+        margin-top: 50px;
+        display: flex;
+        justify-content:center;
+    }
+    .quote-box button{
+        background: rgb(23,124,229);
+        color: #fff;
+        border-radius: 25px;
+        border: 1px solid rgb(23,124,229);
+        width: 150px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 5px;
+        font-size: 17px;
+    }
+    .quote-box button img{
+        width: 35px;
+        margin-right: 10px;
+    }
+    .quote-box button:nth-child(2){
+        background: transparent;
+        color: #000;
+    }
+</style>
+<body>
+    <div class="quote-box">
+        <h2>Quote of the day</h2>
+         <blockquote id="quote">Loading...</blockquote>
+         <span id="author">Loading...</span>
+         <div>
+            <button id="newQuote">New Quote</button>
+            <button id="tweetQuote"><img src="tweet.png" alt="img">Tweet</button>
+         </div>
+    </div>
+
+<script>
+    const apiKey = 'oz++e0k/ZBkMEsjJQoCLHg==D7AMeJsvOg3FHRfp';
+    const quoteElement = document.getElementById('quote');
+    const authorElement = document.getElementById('author');
+    const newQuoteBtn = document.getElementById('newQuote');
+    const tweetQuoteBtn = document.getElementById('tweetQuote');
+
+    // Function to fetch a new quote
+    async function getQuote() {
+        try {
+            const category = 'happiness'; // You can change the category as needed
+            const URL = `https://api.api-ninjas.com/v1/quotes?category=${category}`;
+            
+            const response = await fetch(URL, {
+                method: 'GET',
+                headers: {
+                    'X-Api-Key': apiKey,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Error: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            if (data.length > 0) {
+                quoteElement.textContent = data[0].quote;
+                authorElement.textContent = `— ${data[0].author}`;
+            } else {
+                quoteElement.textContent = "No quote found.";
+                authorElement.textContent = "";
+            }
+        } catch (error) {
+            quoteElement.textContent = "An error occurred while fetching the quote.";
+            authorElement.textContent = "";
+            console.error('Error:', error.message);
+        }
+    }
+
+   
+    getQuote();
+
+    newQuoteBtn.addEventListener('click', getQuote);
+    tweetQuoteBtn.addEventListener('click', function() {
+        const quoteText = quoteElement.textContent;
+        const authorText = authorElement.textContent;
+        const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(quoteText + " " + authorText)}`;
+        window.open(tweetUrl, '_blank');
+    });
+</script>
+</body>
+</html>

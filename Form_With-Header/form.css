@@ -1,0 +1,86 @@
+.main {
+    height: 500px;
+    width: 500px;
+    background-color: black;
+    position: absolute;
+    left: 470px;
+    top: 150px;
+    border-radius: 10px;
+
+}
+
+h1 {
+    text-align: center;
+    display: inline-block;
+    position: absolute;
+    top: 80px;
+    left: 620px;
+
+}
+form{
+    height: 450px;
+    width: 450px;
+    position: absolute;
+    background-color: cornflowerblue;
+    left: 25px;
+    top: 20px;
+    border: 2px sold white;
+    border-radius: 13px;
+    color: white;
+}
+
+#name{
+    position: absolute;
+    left: 110px;
+    top: 130px;
+    width: 300px;
+    height: 20px;
+    border-radius: 70px;
+}
+#lblname{
+    position: absolute;
+    font-size: 1.5em;
+    top: 130px;
+    left: 5px;
+    
+
+}
+#lblpassword{
+    position: absolute;
+    font-size: 1.5em;
+    top: 170px;
+    left: 8px;
+}
+#password{
+    position: absolute;
+    left: 110px;
+    top: 170px;
+    width: 300px;
+    height: 20px;
+    border-radius: 10px;
+}
+.btn2{
+    display: inline-block;
+    bottom: 0px;
+    height: 40px;
+    width: 100px;
+    color: white;
+    background-color: orange;
+    border-radius: 10px;
+    cursor: pointer;
+    position: absolute;
+    top: 220px;
+    left: 170px;
+}
+form:hover{
+    border: 2px solid white;
+}
+button:hover{
+    border: 2px solid white;
+}
+#name:hover{
+    border: 2px solid white;
+}
+#password:hover{
+    border: 2px solid white;
+}

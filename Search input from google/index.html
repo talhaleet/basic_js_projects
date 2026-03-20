@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search</title>
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+    .container{
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image: repeating-linear-gradient(216deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),repeating-linear-gradient(135deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),repeating-linear-gradient(338deg, rgb(0,0,0) 0px, rgb(0,0,0) 19px,transparent 19px, transparent 22px),linear-gradient(90deg, rgb(247, 125, 77),rgb(127, 74, 152));
+
+    }
+    .main{
+      margin-top:100px;
+      height: 400px;
+      width: 600px;
+      backdrop-filter: blur(0px) saturate(209%);
+      -webkit-backdrop-filter: blur(0px) saturate(209%);
+      background-color: rgba(199, 199, 199, 0.2);
+      border-radius: 12px;
+      border: 3px solid rgba(209, 213, 219, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+   h1{
+    font-size: 4rem;
+    color: green;
+   }
+   button{
+     width: 80px;
+     height: 40px;
+     color: red;
+     margin-left: 10px;
+
+   }
+   input{
+    font-size: 1rem;
+    padding: 10px;
+   }
+
+</style>
+<body>
+    <div class="container">
+        <div class="main">
+    <div>
+            <h1>Google</h1>
+        </div>
+        <div><input id="input" type="text" placeholder="Search Google"><button id="btn">Search</button></div>
+        </div>
+    </div>
+
+    
+    <script>
+    let btn = document.querySelector("#btn");
+
+    btn.addEventListener("click", () => {
+        let input = document.querySelector("#input");
+        let src = input.value.trim();  // .trim() removes any leading or trailing spaces
+
+        if (src !== "") {
+            window.location.href = `https://www.google.com/search?q=${encodeURIComponent(src)}`;
+        } else {
+            alert("Please enter a search term.");
+        }
+    });
+</script>
+
+</body>
+</html>

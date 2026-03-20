@@ -1,0 +1,157 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: white;
+}
+.flex{
+    display: flex;
+    align-items: center;
+}
+.container{
+   
+    justify-content: center;
+    
+
+}
+form{
+    margin-top: 10px;
+    height: 440px;
+    width: 350px;
+    background-color: white;
+    border: 1px solid lightgray;
+}
+a img{
+    margin-left:40px;
+    margin-top: 20px;
+    height: 150px;
+    width: 250px;
+
+     
+}
+
+.btn{
+    text-decoration: none;
+    color: white;
+    width: 280px;
+    background-color: rgb(107, 167, 241);
+    border: none;
+    height: 30px;
+    position: absolute;
+    left: 540px;
+    top: 300px;
+    border-radius: 10px;
+
+
+}
+.name{
+    position: absolute;
+    left: 540px;
+    top: 160px;
+    width: 280px;
+    height: 40px;
+    font-size: 0.8rem;
+    outline: none;
+    background-color: transparent;
+    border: 1px solid lightgray;
+    border-radius: 4px;
+}
+.password {
+    position: absolute;
+    left: 540px;
+    top: 230px;
+    width: 280px;
+    height: 40px;
+    font-size: 0.8rem;
+    outline: none;
+    background-color: transparent;
+    border: 1px solid lightgray;
+    border-radius: 4px;
+    
+}
+.line-1{
+    width: 130px;
+    position: absolute;
+    left: 540px;
+    top: 360px;
+    background-color: lightgray;
+     
+}
+.line-2 {
+    width: 130px;
+    position: absolute;
+    left: 700px;
+    top: 360px;
+    background-color: lightgray;
+    
+
+}
+.text{
+    position: absolute;
+    left: 673px;
+    top: 352px;
+    font-size: 0.8rem;
+    
+
+
+}
+.icon-text img{
+    height: 18px;
+
+}
+.icon-text .img-text{
+    color: rgba(19, 19, 126, 0.636);
+    position: relative;
+    top: -20px;
+    left: 28px;
+
+}
+
+.icon-text{
+    position: absolute;
+    left: 590px;
+    top: 375px;
+    padding: 10px;
+
+}
+.end-text{
+    position: absolute;
+    left: 640px;
+    top: 420px;
+    color: rgba(19, 19, 126, 0.636);
+    font-size: 0.8rem;
+}
+.sign-up{
+    height: 65px;
+    width: 350px;
+    background-color: white;
+    border: 1px solid lightgray;
+    position: absolute;
+    top: 460px;
+    text-align: center;
+}
+.signup-text {
+    position: relative;
+    top: 10px;
+}
+.App-text{
+    position: relative;
+    top: 1px;
+}
+.Apps{
+    height: 80px;
+    width: 340px;
+    background-color: white;
+    position: absolute;
+    top: 540px;
+    text-align: center;
+}
+.Apps img{
+    position: relative;
+    top: 10px;
+}
+
+
+

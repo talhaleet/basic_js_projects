@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder=" City Name" spellcheck="false" class="search-box">
+            <button class="btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+
+        </div>
+        <div class="weather">
+            <img src="weatherimg.png" alt="img" class="weather-img">
+            <h1 class="temp">22°C</h1>
+            <h2 class="city">Lahore</h2>
+            <div class="deatils">
+                <div class="col">
+                    <img src="humidity.png" alt="img">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="windimg.png" alt="img">
+                    <div>
+                        <p class="wind">50Km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+    <script src="weather.js"></script>
+</body>
+</html>

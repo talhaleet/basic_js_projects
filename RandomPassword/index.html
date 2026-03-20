@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+
+    }
+    body{
+        background: #002339;
+        color: #fff;
+    }
+    .container{
+        margin: 12%;
+        width: 90%;
+        max-width: 700px;
+    }
+    .display{
+    
+        border-radius: 5px;
+        background: #fff;
+        color: #333;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 50px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 20px;
+        border-radius: 5px;
+
+
+    }
+    .container h1{
+        font-weight: 500;
+        font-size: 45px;
+
+    }
+    .container h1 span{
+        color: #019f55;
+        border-bottom: 4px solid #019f55;
+        padding-bottom: 10px;
+    }
+    .display img{
+        cursor:pointer;
+        width: 30px;
+
+    }
+    .display input{
+        border: 0;
+        outline: 0;
+        font-size: 24px;
+
+    }
+    .container button{
+        border: 0;
+        outline: 0;
+        background: #019f55;
+        color: #fff;
+        font-size: 23px;
+        font-weight: 300;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px 26px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+
+</style>
+<body>
+
+    <div class="container">
+        <h1>Generate a <br> <span>Random Password</span></h1>
+        <div class="display">
+            <input type="text" id="Password" placeholder="Password">
+            <img src="copy.png" alt="img" onclick="CopyPassword()">
+        </div>
+         <button onclick="createPassword()">Generate Password</button>
+      
+        
+    </div>
+    
+
+
+
+
+<script>
+    const copyBtn=document.querySelector('.display img');
+    const Password=document.getElementById('Password');
+    const length=15;
+    const upperCase="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerCase="abcdefghijklmnopqrstuvwxyz";
+    const numbers="0123456789";
+    const Symbol="!@#$%^&*()_+\-=[]{}|;':\",.<>/?";
+    const allChar=upperCase+lowerCase+numbers+Symbol;
+    function createPassword(){
+        let password='';
+        password+=upperCase[Math.floor(Math.random()*upperCase.length)];
+        password+=lowerCase[Math.floor(Math.random()*lowerCase.length)];
+        password+=numbers[Math.floor(Math.random()*numbers.length)];
+        password+=Symbol[Math.floor(Math.random()*Symbol.length)];
+        while(length>password.length){
+             password+=allChar[Math.floor(Math.random()*allChar.length)];
+
+        }
+        password=password.split('').sort(()=>Math.random()-0.5).join('');
+        Password.value=password;
+    }
+     
+
+
+    function CopyPassword(){
+        Password.select();
+        document.execCommand('copy');
+        alert('Password copied to clipboard');
+    }
+
+
+
+
+</script>
+
+
+
+</body>
+</html>

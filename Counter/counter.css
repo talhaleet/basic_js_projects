@@ -1,0 +1,25 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.container{
+    height: 200px;
+    width: 500px;
+    background-color: lightgray;
+    position: absolute;
+    left: 350px;
+    top: 150px;
+    text-align: center;
+    padding: 70px;
+    font-size: 2rem;
+    border: 2px solid black;
+    border-radius: 8px;
+    
+}
+button{
+    height: 40px;
+    width: 150px;
+    text-align: center;
+    border: 2px solid black;
+    border-radius: 8px;
+}

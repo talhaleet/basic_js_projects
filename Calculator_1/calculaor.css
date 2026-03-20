@@ -1,0 +1,70 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+
+}
+.main{
+    width: 315px;
+    height: 500px;
+    border: 5px solid black;
+    background-color: black;
+    position: absolute;
+    display: flex;
+    flex-direction: row ;
+    flex-wrap: wrap;
+    font-weight: 800px;
+    margin-top: 20px;
+    margin-left: 510px;
+    border-radius: 10px;
+    
+
+    
+}
+.btns{
+    position: absolute;
+    bottom: 0px;
+    margin: 2px;
+    
+    
+}
+button{
+    display: inline-block;
+    bottom: 0px;
+    height: 40px;
+    width: 100px;
+    color: white;
+    background-color: orange;
+    border-radius: 10px;
+    cursor: pointer;
+
+    
+}
+.input{
+    width: 315px;
+}
+.get{
+    width: 100%;
+    border-radius: 11px;
+    height: 200px;
+    font-size: 2.5em;
+    background-color: aliceblue; 
+    position: absolute;
+    
+}
+button:hover{
+    width: 102px;
+    border: 2px solid white;
+   
+
+}
+.Ans{
+    position: absolute;
+    bottom: 2px;
+    right: 20px;
+   
+}
+.h1{
+    margin-top: 15px;
+    text-align: center;
+}

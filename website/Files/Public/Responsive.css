@@ -1,0 +1,396 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.4.14,
+* Autoprefixer: v10.4.7
+* Browsers: last 4 version
+*/
+
+@media (max-width:600px) {
+    .section {
+        padding: 10px;
+        font-size: 14px;
+        overflow: hidden
+    }
+}
+
+@media (max-width:768px) {
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        height: 100vh;
+        width: 100%;
+        background-color: var(--NavColor);
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        gap: 20px;
+        -webkit-transition: left .3s;
+        -o-transition: left .3s;
+        transition: left .3s
+    }
+
+    .nav-links a {
+        font-size: 20px
+    }
+
+    .nav-toggle {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex
+    }
+
+    .nav-links.active {
+        left: 0
+    }
+
+    .carousel-caption h1 {
+        font-size: 1.5rem;
+        width: 100%
+    }
+
+    .carousel-caption p,
+    .slide-text p {
+        font-size: .8rem
+    }
+
+    .slide-text {
+        width: 90%
+    }
+
+    .slide-text h1 {
+        font-size: 1.8rem
+    }
+}
+
+@media (min-width:769px) and (max-width:1024px) {
+    .nav-links a {
+        font-size: 16px;
+        padding: 8px 12px
+    }
+}
+
+@media (min-width:568px) {
+    .slide-text h1 {
+        font-size: 2.5rem
+    }
+
+    .slide-text p {
+        font-size: 1.2rem
+    }
+}
+
+@media (max-width:1110px) {
+    .course {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 calc(50% - 1rem);
+        flex: 1 1 calc(50% - 1rem);
+        max-width: calc(50% - 1rem);
+        height: -webkit-fit-content;
+        height: -moz-fit-content;
+        height: fit-content
+    }
+
+    .course-section {
+        padding: 1.5rem;
+        height: 100%
+    }
+
+    .heading h1 {
+        font-size: 2.5rem
+    }
+
+    .heading p {
+        font-size: .7rem
+    }
+
+    .icon {
+        font-size: 1.7rem
+    }
+
+    .course h3 {
+        font-size: .9rem
+    }
+
+    .course p {
+        font-size: .5rem
+    }
+
+    .course a {
+        font-size: .8rem;
+        padding: .5rem 1rem;
+        margin-top: 8px
+    }
+
+    .course {
+        padding: .5rem
+    }
+}
+
+@media (max-width:768px) {
+    .team-section .heading h1 {
+        font-size: 3.8rem
+    }
+
+    .team-section .heading p {
+        font-size: .9rem
+    }
+
+    .team-section .card_M,
+    .team-section .card_W {
+        height: 250px;
+        width: 90%;
+        max-width: 280px
+    }
+
+    .slider-container {
+        width: 95%;
+        max-width: 700px
+    }
+
+    .competitions-section .heading h1 {
+        font-size: 2.8rem;
+        font-weight: 900
+    }
+
+    .competitions-section .heading h3 {
+        font-size: 1rem
+    }
+
+    .card-container {
+        height: 15rem
+    }
+
+    .competitions-section .card {
+        width: 300px;
+        height: 210px
+    }
+}
+
+@media (max-width:780px) {
+    .left-text h2 {
+        font-size: 3.5rem
+    }
+
+    .left-text p {
+        font-size: 1rem
+    }
+
+    .box {
+        width: 100%;
+        font-size: 1.2rem
+    }
+}
+
+@media (max-width:576px) {
+
+    .carousel-control-next,
+    .carousel-control-prev {
+        width: 1.8rem;
+        height: 1.8rem
+    }
+
+    .carousel-control-next-icon,
+    .carousel-control-prev-icon {
+        width: 2rem;
+        height: 2rem
+    }
+
+    .team-section .heading h1 {
+        font-size: 2.8rem
+    }
+
+    .team-section .heading p {
+        font-size: .8rem
+    }
+
+    .team-section .card_M,
+    .team-section .card_W {
+        height: 220px;
+        width: 85%;
+        max-width: 250px
+    }
+
+    .left-text h2 {
+        font-size: 2.6rem
+    }
+
+    .left-text p {
+        font-size: .9rem
+    }
+
+    .box {
+        width: 100%;
+        max-width: 100%;
+        height: 200px;
+        font-size: 1rem
+    }
+}
+
+@media (max-width:870px) {
+    .events-item {
+        width: 100%
+    }
+
+    .events-section .events-heading h1 {
+        font-size: 3.5
+    }
+
+    .events-item img {
+        width: 80%;
+        height: auto
+    }
+
+    .events-item .Events .Event-btn button {
+        width: 150px
+    }
+
+    .Event-Details p {
+        word-spacing: 50px
+    }
+}
+
+@media (max-width:580px) {
+    .events-item {
+        width: 100%
+    }
+
+    .events-item img {
+        width: 70%;
+        height: auto
+    }
+
+    .events-section .events-heading h1 {
+        font-size: 2.8rem
+    }
+
+    .events-item .Events .Event-btn button {
+        width: 150px
+    }
+
+    .Event-Details p {
+        word-spacing: 50px
+    }
+
+    .events-heading h1 {
+        font-size: 1.75rem
+    }
+
+    .events-heading p {
+        font-size: .75rem
+    }
+}
+
+@media (max-width:768px) {
+    .certificate-section .heading h2 {
+        font-size: 3.4rem
+    }
+
+    .certificate-section .heading h3 {
+        font-size: 1.3rem
+    }
+
+    .card-container {
+        height: 15rem
+    }
+
+    .certificate-section .card {
+        width: 300px;
+        height: 210px
+    }
+
+    .contact-heading h1 {
+        font-size: 3rem
+    }
+
+    .contact-heading p {
+        font-size: 1rem
+    }
+
+    .form .form-control {
+        width: 100%
+    }
+
+    .social-icons .btn-social {
+        width: 30px;
+        height: 30px;
+        font-size: 18px
+    }
+
+    .footer-content {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-align: center
+    }
+
+    .footer-links {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    #loader {
+        width: 40px;
+        border-width: 6px
+    }
+}
+
+@media (max-width:568px) {
+    .competitions-section .heading h1 {
+        font-size: 2rem;
+        font-weight: 900
+    }
+
+    .certificate-section .heading h2 {
+        font-size: 2.8rem
+    }
+
+    .contact-heading h1 {
+        font-size: 2.5rem
+    }
+
+    .contact-heading p {
+        font-size: .8rem
+    }
+}
+
+@-webkit-keyframes l2 {
+    to {
+        -webkit-transform: rotate(1turn);
+        transform: rotate(1turn)
+    }
+}
+
+@keyframes l2 {
+    to {
+        -webkit-transform: rotate(1turn);
+        transform: rotate(1turn)
+    }
+}
+
+@media (max-width:480px) {
+    #loader {
+        width: 30px;
+        border-width: 4px
+    }
+}
+
+nav,footer, section {
+    visibility: hidden;
+    opacity: 0;
+ 
+}

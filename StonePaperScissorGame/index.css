@@ -1,0 +1,118 @@
+*{
+    margin: 0;
+    padding: 0;
+
+}
+
+body{
+    background-color: #40E0D0;
+ 
+}
+div{
+   
+    display: flex;
+    justify-content: center;
+    margin: 25px;
+
+    
+    
+}
+
+.head{
+    color: white;
+    text-align: center;
+    background-color: cornflowerblue;
+}
+
+.main{
+    transition-duration: 1s;
+}
+
+.rock{
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    background-image: url("Rock.png");
+    background-size: cover;
+    align-self: center;
+
+
+}
+.rock:hover{
+    border: 2px solid black;
+}
+.scissor{
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    background-image: url("Scissor.png");
+    background-size: cover;
+}
+.scissor:hover{
+    border:2px solid black;
+}
+.paper{
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    background-image: url("Paper.png");
+    background-size: cover;
+}
+.paper:hover{
+    border: 2px solid black;
+}
+.players{
+    display: flex;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 3em;
+    
+      
+}
+.score{
+    display: flex;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 3em;
+}
+#you{
+    margin-top: 0px;
+}
+#comp{
+    margin-top: 0px;
+
+}
+.youscr{
+  padding-right:45px; 
+}
+.compscr{
+    padding-right: 45px;
+}
+.srcbord{
+ 
+text-align: center;
+background-color: green;
+
+font-size: 2em;
+height: 80px;
+margin-left: 460px;
+margin-right: 460px;
+border-radius: 10px;
+border: 2px solid rgb(0, 0, 0);
+
+
+}
+.srcbord:hover{
+    border: 5px solid black;
+
+
+}
+
+
+audio{
+    transform: translate(90deg);
+}
+
+
+
+

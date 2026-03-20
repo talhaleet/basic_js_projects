@@ -1,0 +1,60 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+}
+.container{
+    height: 100vh;
+    width: 100%;
+    background-color: midnightblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    background-image: url("background.png");
+    background-size: cover;
+
+}
+.hed h1{
+    color: white;
+    font-size: 3rem;
+}
+
+.page{
+     width: 630px;
+     height: 350px;
+     background-color: #fff;
+     padding: 40px;
+     border-radius: 20px;
+
+}
+.btnNext{
+    width: 100px;
+    height: 40px;
+    border: 1px solid white;
+    background-color: cornflowerblue;
+    font-size: 1rem;
+    color: #fff;
+    border-radius: 15px;
+    opacity: 0;
+}
+.Question{
+    margin-bottom: 30px;
+}
+.page button{
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 5px;
+    font-size: 16px;
+    text-align: left;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid black;
+    background-color: chartreuse;
+}
+
+

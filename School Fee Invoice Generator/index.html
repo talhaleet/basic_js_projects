@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Fee Invoice Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2980b9;
+    }
+    
+    body {
+      background: #f0f4ff;
+      padding: 20px 10px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .invoice-container {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      margin: 0 auto;
+      max-width: 900px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .logo {
+      max-width: 80px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+
+    .student-info-row {
+      display: flex;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .student-info-label {
+      min-width: 120px;
+      font-weight: 500;
+    }
+
+    input, select {
+      border: none;
+      border-bottom: 1px solid #999;
+      background: transparent;
+      padding: 4px;
+      font-size: 14px;
+      flex-grow: 1;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    
+    .fee-table td, .fee-table th {
+      padding: 8px 5px;
+      border: 1px solid #000;
+      text-align: left;
+    }
+
+    .total-row {
+      font-weight: bold;
+    }
+
+    .signature-area {
+      margin-top: 30px;
+    }
+
+    .signature-line {
+      width: 150px;
+      border-top: 1px solid #000;
+      text-align: center;
+      margin: 10px auto 0;
+      font-size: 13px;
+    }
+
+    .preview-box {
+      border-top: 2px dashed #ccc;
+      margin-top: 30px;
+      padding-top: 15px;
+    }
+
+    #invoicePreview {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    .duplicate-invoice {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .invoice-copy {
+      width: 100%;
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 5px;
+      background: white;
+      margin-bottom: 15px;
+    }
+    
+    .form-label {
+      font-weight: 500;
+    }
+    
+    .btn {
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .invoice-copy {
+        width: calc(50% - 10px);
+      }
+      
+      .logo {
+        max-width: 100px;
+        max-height: 100px;
+      }
+      
+      .invoice-container {
+        padding: 30px;
+      }
+
+      .student-info-label {
+        min-width: 140px;
+      }
+      
+      .fullwidth{
+        width: 70%;
+      }
+    }
+    
+    @media (max-width: 420px) {
+      .invoice-copy {
+        width: 100%;
+      }
+      
+      .logo {
+        max-width: 80px;
+        max-height: 80px;
+      }
+      
+      .invoice-container {
+        padding: 10px;
+      }
+      
+      .student-info-label {
+        min-width: 120px;
+      }
+      
+      .fullwidth{
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12pt;
+      }
+      
+      .no-print, .no-print * {
+        display: none !important;
+      }
+      
+      #invoicePrint {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      
+      .duplicate-invoice {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 100% !important;
+        gap: 10mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+      }
+      
+      .invoice-copy {
+        width: calc(50% - 5mm) !important;
+        border: 1px solid #000 !important;
+        padding: 10px !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+      }
+      
+      .print-only {
+        display: block !important;
+      }
+      
+      input, select {
+        border: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        background: transparent !important;
+      }
+      
+      input::after {
+        content: attr(value);
+        display: inline !important;
+      }
+      
+      select::after {
+        content: attr(value);
+        display: inline !important;
+      }
+      
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+    
+    .fullwidth{
+      width: 100%;
+    }
+    
+    /* New styles for the invoice layout */
+    .invoice-header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    
+    .invoice-title {
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 15px;
+    }
+    
+    .invoice-details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .student-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    
+    .student-info-table td {
+      padding: 5px;
+    }
+    
+    .amount-words {
+      margin-top: 10px;
+      font-style: italic;
+    }
+    
+    .footer-details {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .copy-label {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .divider {
+      border-top: 1px dashed #000;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+    <h2 class="text-center mb-4">School Fee Invoice Generator</h2>
+     
+<div class="container">
+    
+  <div class="invoice-container" id="invoiceBox">
+    <!-- Logo Upload -->
+    <div class="mb-3 no-print">
+      <label class="form-label">Upload School Logo</label>
+      <input class="form-control" type="file" id="logoInput" accept="image/*" onchange="previewLogo()">
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex align-items-center mb-4">
+      <img id="logoPreview" class="logo me-3 d-none" src="" alt="Logo"/>
+      <div class="flex-grow-1">
+        <h4 id="schoolNameDisplay" class="mb-1 text-center">Rahma Public School</h4>
+        <input type="text" id="schoolName" class="form-control form-control-sm mt-2 no-print" placeholder="Enter School Name" value="Rahma Public School" oninput="updateSchoolInfo()">
+      </div>
+    </div>
+
+    <!-- Invoice Details -->
+    <div class="no-print">
+      <div class="student-info-row">
+        <div class="student-info-label">Date:</div>
+        <input type="date" id="issueDate" class="fullwidth" value="2023-09-25">
+      </div>
+      <div class="student-info-row">
+        <div class="student-info-label">Collection at:</div>
+        <input id="collectionAt" placeholder="Collection at" class="fullwidth" value="Administration Office">
+      </div>
+      <div class="student-info-row">
+        <div class="student-info-label">Valid until:</div>
+        <input type="date" id="validUntil" class="fullwidth" value="2023-09-27">
+      </div>
+    </div>
+
+    <!-- Student Info -->
+    <div class="no-print">
+      <div class="student-info-row">
+        <div class="student-info-label">Student Name:</div>
+        <input id="studentName" placeholder="Student Name" class="fullwidth">
+      </div>
+      <div class="student-info-row">
+        <div class="student-info-label">Father's Name:</div>
+        <input id="fatherName" placeholder="Father's Name" class="fullwidth">
+      </div>
+      <div class="student-info-row">
+        <div class="student-info-label">Class:</div>
+        <input id="studentClass" placeholder="Class" class="fullwidth" value="Nursery">
+      </div>
+      <div class="student-info-row">
+        <div class="student-info-label">Roll No:</div>
+        <input id="rollNo" placeholder="Roll No" class="fullwidth">
+      </div>
+    </div>
+
+    <!-- Fee Table -->
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>Srd</th>
+          <th>Title</th>
+          <th>Rs.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Admission Fee</td>
+          <td><input type="number" id="admissionFee" class="fullwidth" value="4500" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Tuition Fee</td>
+          <td><input type="number" id="tuitionFee" class="fullwidth" value="2250" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Security Fee</td>
+          <td><input type="number" id="securityFee" class="fullwidth" value="5000" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Annual charges</td>
+          <td><input type="number" id="annualCharges" class="fullwidth" value="2500" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Registration Fee</td>
+          <td><input type="number" id="registrationFee" class="fullwidth" value="1000" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Book Pack Amount</td>
+          <td><input type="number" id="bookPack" class="fullwidth" value="0" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Other</td>
+          <td><input type="number" id="otherCharges" class="fullwidth" value="0" oninput="calculateTotal()"></td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">Total</td>
+          <td><span id="totalAmount">15,250</span></td>
+        </tr>
+        <tr>
+          <td colspan="2">Payable Amount</td>
+          <td><span id="payableAmount">0.00</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Amount in Words -->
+    <div class="amount-words">
+      Total amount in words: <span id="amountInWords">Zero rupees only</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Footer Details -->
+    <div class="footer-details">
+      <div>
+        <div><strong>Date:</strong> <span id="displayDate">25-09-2023</span></div>
+        <div>Collection at: <span id="displayCollectionAt">Administration Office</span></div>
+        <div>Not Valid After <span id="displayValidUntil">September 27, 2023</span></div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="text-center mt-3 mt-md-4 no-print">
+      <button class="btn btn-dark me-2" onclick="updatePreview()">Update Preview</button>
+      <button class="btn btn-success me-2" onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview-box mt-4 mt-md-5 no-print">
+      <h6>Preview (Two Copies):</h6>
+      <div id="previewContent" class="border p-2 p-md-3 bg-light overflow-auto" style="max-height: 500px;">
+        <div id="invoicePreview"></div>
+      </div>
+    </div>
+
+    <!-- Hidden print version -->
+    <div id="invoicePrint" class="print-only"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  // Initialize jsPDF
+  const { jsPDF } = window.jspdf;
+
+  function numberToWords(num) {
+    const ones = ['', 'One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+    const tens = ['', '', 'Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+    const teens = ['Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+
+    function toWords(n) {
+      if (n < 10) return ones[n];
+      if (n < 20) return teens[n - 10];
+      if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+      if (n < 1000) return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' and ' + toWords(n % 100) : '');
+      return '';
+    }
+
+    if (num === 0) return 'Zero';
+    let result = '';
+    if (num >= 100000) result += toWords(Math.floor(num / 100000)) + ' Lakh ', num %= 100000;
+    if (num >= 1000) result += toWords(Math.floor(num / 1000)) + ' Thousand ', num %= 1000;
+    if (num > 0) result += toWords(num);
+    return result.trim() + ' Rupees Only';
+  }
+
+  function formatDate(dateString) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+  }
+
+  function formatLongDate(dateString) {
+    if (!dateString) return '';
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const month = months[date.getMonth()];
+    const year = date.getFullYear();
+    return `${month} ${day}, ${year}`;
+  }
+
+  function calculateTotal() {
+    const total = [
+      'admissionFee', 'tuitionFee', 'securityFee', 
+      'annualCharges', 'registrationFee', 'bookPack', 
+      'otherCharges'
+    ].map(id => parseFloat(document.getElementById(id).value) || 0)
+     .reduce((a, b) => a + b, 0);
+    
+    document.getElementById('totalAmount').textContent = total.toLocaleString('en-IN');
+    document.getElementById('amountInWords').textContent = numberToWords(Math.floor(total)).toLowerCase();
+    return total;
+  }
+
+  function updateSchoolInfo() {
+    document.getElementById('schoolNameDisplay').textContent = document.getElementById('schoolName').value || '[SCHOOL NAME]';
+  }
+
+  function previewLogo() {
+    const file = document.getElementById('logoInput').files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const logo = document.getElementById('logoPreview');
+        logo.src = e.target.result;
+        logo.classList.remove('d-none');
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function createStaticInvoice() {
+    const invoiceBox = document.getElementById('invoiceBox');
+    const staticInvoice = invoiceBox.cloneNode(true);
+    
+    // Remove interactive elements
+    const noPrintElements = staticInvoice.querySelectorAll('.no-print');
+    noPrintElements.forEach(el => el.remove());
+    
+    // Update display dates
+    const issueDate = document.getElementById('issueDate').value;
+    const validUntil = document.getElementById('validUntil').value;
+    
+    // Convert inputs to text
+    const inputs = staticInvoice.querySelectorAll('input, select');
+    inputs.forEach(input => {
+      const span = document.createElement('span');
+      if (input.type === 'date' && input.value) {
+        if (input.id === 'issueDate' || input.id === 'validUntil') {
+          span.textContent = formatDate(input.value);
+        } else {
+          span.textContent = input.value;
+        }
+      } else if (input.type === 'number') {
+        span.textContent = input.value ? parseInt(input.value).toLocaleString('en-IN') : '0';
+      } else {
+        span.textContent = input.value || '';
+      }
+      span.style.display = 'inline-block';
+      span.style.minWidth = '100px';
+      input.replaceWith(span);
+    });
+    
+    return staticInvoice;
+  }
+
+  function createDuplicateInvoice() {
+    const duplicateContainer = document.createElement('div');
+    duplicateContainer.className = 'duplicate-invoice';
+    
+    // Create left copy
+    const leftCopy = document.createElement('div');
+    leftCopy.className = 'invoice-copy';
+    leftCopy.appendChild(createStaticInvoice());
+    
+    // Create right copy
+    const rightCopy = document.createElement('div');
+    rightCopy.className = 'invoice-copy';
+    rightCopy.appendChild(createStaticInvoice());
+    
+    // Add "Copy" label to each
+    const leftLabel = document.createElement('div');
+    leftLabel.className = 'copy-label';
+    leftLabel.textContent = 'SCHOOL COPY';
+    leftCopy.insertBefore(leftLabel, leftCopy.firstChild);
+    
+    const rightLabel = document.createElement('div');
+    rightLabel.className = 'copy-label';
+    rightLabel.textContent = 'PARENT COPY';
+    rightCopy.insertBefore(rightLabel, rightCopy.firstChild);
+    
+    duplicateContainer.appendChild(leftCopy);
+    duplicateContainer.appendChild(rightCopy);
+    
+    return duplicateContainer;
+  }
+
+  function updatePreview() {
+    calculateTotal();
+    updateSchoolInfo();
+    
+    // Update display dates
+    const issueDate = document.getElementById('issueDate').value;
+    const validUntil = document.getElementById('validUntil').value;
+    document.getElementById('displayDate').textContent = formatDate(issueDate);
+    document.getElementById('displayValidUntil').textContent = formatLongDate(validUntil);
+    document.getElementById('displayCollectionAt').textContent = document.getElementById('collectionAt').value;
+    
+    const preview = document.getElementById('invoicePreview');
+    preview.innerHTML = '';
+    const duplicateInvoice = createDuplicateInvoice();
+    preview.appendChild(duplicateInvoice);
+    
+    // Also update the print version with the exact same content
+    const printVersion = document.getElementById('invoicePrint');
+    printVersion.innerHTML = '';
+    printVersion.appendChild(duplicateInvoice.cloneNode(true));
+  }
+
+  async function downloadPDF() {
+    updatePreview();
+    
+    // Show loading state
+    const pdfBtn = document.querySelector('.btn-success');
+    const originalText = pdfBtn.innerHTML;
+    pdfBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating PDF...';
+    pdfBtn.disabled = true;
+    
+    try {
+      // Use the preview content directly for PDF generation
+      const previewContent = document.getElementById('invoicePreview').cloneNode(true);
+      
+      // Create a temporary div with the exact preview content
+      const tempDiv = document.createElement('div');
+      tempDiv.style.position = 'fixed';
+      tempDiv.style.left = '-9999px';
+      tempDiv.style.top = '0';
+      tempDiv.style.width = '210mm';
+      tempDiv.style.padding = '2mm';
+      tempDiv.style.background = 'white';
+      tempDiv.style.zIndex = '9999';
+      tempDiv.appendChild(previewContent);
+      document.body.appendChild(tempDiv);
+      
+      // Wait for rendering
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      const canvas = await html2canvas(tempDiv, {
+        scale: 2,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: tempDiv.scrollWidth,
+        windowHeight: tempDiv.scrollHeight,
+        useCORS: true,
+        logging: false
+      });
+      
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4'
+      });
+      
+      const width = pdf.internal.pageSize.getWidth();
+      const height = (canvas.height * width) / canvas.width+10;
+      
+      pdf.addImage(imgData, 'PNG', 0, 0, width, height);
+      pdf.save('School-Fee-Invoice.pdf');
+      
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      alert('Error generating PDF. Please try again.');
+    } finally {
+      // Clean up
+      const tempDiv = document.querySelector('div[style*="z-index: 9999"]');
+      if (tempDiv) document.body.removeChild(tempDiv);
+      
+      // Restore button state
+      pdfBtn.innerHTML = originalText;
+      pdfBtn.disabled = false;
+    }
+  }
+
+  // Initialize with current date
+  document.addEventListener('DOMContentLoaded', () => {
+    const today = new Date();
+    today.setDate(today.getDate());
+    document.getElementById('issueDate').value = today.toISOString().split('T')[0];
+    
+    const due = new Date();
+    due.setDate(due.getDate() + 2);
+    document.getElementById('validUntil').value = due.toISOString().split('T')[0];
+    
+    updatePreview();
+  });
+</script>
+
+</body>
+</html>

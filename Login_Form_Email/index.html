@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <form action="" class="form" onsubmit="SendEmail(); reset(); return false;">
+        <h3>Get In Touch</h3>
+        <input
+          type="text"
+          id="name"
+          class="input"
+          placeholder="Your Name"
+          required
+        />
+        <input
+          type="email"
+          id="email"
+          class="input"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="tel"
+          id="phone"
+          class="input"
+          placeholder="Phone Number"
+          required
+        />
+        <textarea
+          id="message"
+          rows="4"
+          class="input"
+          placeholder="How can we help you?"
+        ></textarea>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </div>
+       <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script>
+function SendEmail() {
+  let name = document.querySelector("#name").value;
+  let email = document.querySelector("#email").value;
+  let phone = document.querySelector("#phone").value;
+  let message = document.querySelector("#message").value;
+
+  console.log("Sending Email:", { name, email, phone, message }); // Debugging Line
+  let data={ name, email, phone, message };
+  let Data2=JSON.stringify(data);
+  localStorage.setItem("Contact Form" , Data2);
+Email.send({
+  SecureToken: "d8703031-9edb-4097-9bfa-d9b1aeec6f12",
+  To: "mtalha0804@gmail.com",
+  From: email,
+  Subject: "New Contact Form Enquiry",
+  Body: `Name: ${name} \n Email: ${email} \n Phone Number: ${phone} \n Message: ${message}`,
+  // Enable TLS/SSL if possible
+}).then((response) => {
+      console.log("Success:", response);
+      alert("Message Sent Successfully");
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+      alert("Failed to send message: " + error);
+    });
+}
+
+    </script>
+  </body>
+</html>

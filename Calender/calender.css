@@ -1,0 +1,80 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+}
+body{
+    background-image: repeating-linear-gradient(216deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), repeating-linear-gradient(135deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), repeating-linear-gradient(338deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), linear-gradient(90deg, rgb(247, 125, 77), rgb(127, 74, 152));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+.container{
+    height: 300px;
+    width: 500px;
+    margin-top: 200px;
+     backdrop-filter: blur(0px) saturate(209%);
+    -webkit-backdrop-filter: blur(0px) saturate(209%);
+    background-color: rgba(199, 199, 199, 0.2);
+    border-radius: 12px;
+    border: 3px solid rgba(209, 213, 219, 0.18);
+    /* background-color: deeppink; */
+   display: flex;
+    /* position: absolute; */
+    
+
+
+    
+}
+
+.left-page{
+    height: 100%;
+    width: 250px;
+    background-color: blue;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.right-page{
+    height: 100%;
+    width: 250px;
+    background-color:chocolate;
+    border-radius: 10px;
+    display: flex;
+        align-items: center;
+        justify-content: center;
+}
+
+.day-name,.month-name{
+    height: 120px;
+    width: 120px;
+    background-color: #fff;
+    border-radius: 5px;
+    margin-top: -50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.date {
+    font-size: 3.8rem;
+    font-weight: 500;
+    text-align: center;
+
+}
+.month{
+    font-size: 2rem;
+    padding: 10px;
+    text-align: center;
+    font-weight: 500;
+}
+.day ,.year{
+    position: absolute;
+    top: 200px;
+    font-size: 22px;
+}

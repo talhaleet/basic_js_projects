@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slack Clone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+    }
+    .navbar-brand span {
+      color: #540B51;
+      font-weight: bold;
+    }
+    .hero {
+      background-color: #540B51;
+      color: white;
+      padding: 60px 0;
+    }
+    .hero img {
+      max-width: 100%;
+      height: auto;
+    }
+    .logos img {
+      max-height: 40px;
+      margin: 10px;
+    }
+    .stats-section {
+      background-color: #f4ede4;
+      padding: 60px 0;
+    }
+    .cards-section {
+      padding: 60px 0;
+    }
+    .card img {
+      max-height: 200px;
+      object-fit: cover;
+    }
+    footer {
+      background-color: #540B51;
+      color: white;
+      padding: 30px 0;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="#"><span>slack</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Why Slack?</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Solutions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Made for people. <br> Built for productivity.</h1>
+      <p class="lead">Connect the right people, find anything you need and automate the rest. That’s work in Slack, your productivity platform.</p>
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-4">
+        <a href="#" class="btn btn-light btn-lg">SIGN UP WITH EMAIL</a>
+        <a href="#" class="btn btn-outline-light btn-lg"><i class="fa-brands fa-google"></i> SIGN UP WITH GOOGLE</a>
+      </div>
+      <img src="https://a.slack-edge.com/80588/marketing/img/homepage/e2e-prospects/hero/foreground.png" alt="Hero Image">
+    </div>
+  </section>
+
+  <!-- Logos Section -->
+  <section class="logos text-center py-5">
+    <div class="container">
+      <p class="mb-4">TRUSTED BY COMPANIES ALL OVER THE WORLD</p>
+      <div class="d-flex flex-wrap justify-content-center align-items-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Airbnb_Logo_Bélo.svg" alt="Airbnb">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Logo_NASA.svg" alt="NASA">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Target_logo.svg" alt="Target">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Uber_Logo_2018.svg" alt="Uber">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h2>85%</h2>
+          <p>of users say Slack has improved communication</p>
+        </div>
+        <div class="col-md-4">
+          <h2>86%</h2>
+          <p>feel their ability to work remotely has improved</p>
+        </div>
+        <div class="col-md-4">
+          <h2>88%</h2>
+          <p>feel more connected to their teams</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="cards-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card">
+            <img src="https://a.slack-edge.com/80588/marketing/img/homepage/e2e-prospects/benefits/01.png" class="card-img-top" alt="Card 1">
+            <div class="card-body">
+              <h5 class="card-title">Move faster with your tools in one place</h5>
+              <p class="card-text">Automate routine actions and communication, so you can get back to the kind of work only humans can do.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <img src="https://a.slack-edge.com/80588/marketing/img/homepage/e2e-prospects/benefits/02.png" class="card-img-top" alt="Card 2">
+            <div class="card-body">
+              <h5 class="card-title">Choose how you want to work</h5>
+              <p class="card-text">In Slack, you’ve got all the flexibility to work when, where and how it’s best for you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <img src="https://a.slack-edge.com/80588/marketing/img/homepage/e2e-prospects/benefits/03.png" class="card-img-top" alt="Card 3">
+            <div class="card-body">
+              <h5 class="card-title">Bring your team together</h5>
+              <p class="card-text">At the heart of Slack are channels: organized spaces for everyone and everything you need for work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p>&copy; 2025 Slack Clone. All rights reserved.</p>
+      <div>
+        <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

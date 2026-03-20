@@ -1,0 +1,105 @@
+.out{
+    height: 500px;
+        width: 400px;
+        background-color: black;
+        position: absolute;
+        left: 470px;
+        top: 150px;
+        border-radius: 10px;
+}
+.main:hover{
+    border:2px solid white;
+
+}
+.main{
+    height: 480px;
+    width: 370px;
+    background-color: rgb(161, 161, 250);
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    border-radius: 10px;
+
+}
+h1{
+    text-align: center;
+    display: inline-block;
+    position: absolute;
+    top: 90px;
+    left: 480px;
+
+}
+.screen:hover{
+    border: 2px solid white;
+}
+.screen{
+    height: 65px;
+    width:95%;
+    border-radius: 10px;
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    font-size: 2em;
+    
+}
+.btns{
+    display:flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    height: 100px;
+    width: 100px;
+
+
+}
+.celcius{
+    position: absolute;
+    top:200px;
+
+}
+.farenhite{
+    position: absolute;
+    top: 200px;
+    left: 270px;
+
+}
+button {
+    display: inline-block;
+    bottom: 0px;
+    height: 40px;
+    width: 100px;
+    color: white;
+    background-color: orange;
+    border-radius: 10px;
+    cursor: pointer;
+
+
+
+}
+.final{
+    position: absolute;
+    top: 80px;
+    left: 7.5px;
+    height: 110px;
+    width: 95%;
+    background-color: aliceblue;
+    border: 2px solid white;
+    border-radius: 5px;
+
+}
+button:hover {
+    width: 102px;
+    border: 2px solid white;
+
+
+}
+.img{
+    height: 230px;
+    width: 98%;
+    left: 3px;
+    background-color: blueviolet;
+    position: absolute;
+    top: 245px;
+    border-radius: 5px;
+    background-image: url("Season.jpg");
+    background-size: cover;
+}

@@ -1,0 +1,23 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.main{
+    height: 200px;
+    width: 400px;
+    background-color:rgb(255,255,255);
+    display: flex;
+    justify-content: center;
+    padding-top: 140px;
+    position: absolute;
+    margin-top: 150px;
+    margin-left: 400px;
+    
+    
+}
+button{
+   
+    height: 40px;
+    width: 150px;
+
+}

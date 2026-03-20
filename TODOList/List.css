@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    height: 100vh;
+    background: lightskyblue;
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+}
+main h1{
+    font-size: 3rem;
+    text-shadow: 1px 2px 4px #CE51C1;
+    text-align: center;
+    font-weight: 700;
+    padding: 30px 5px 4px 5px;
+}
+main p{
+    text-align: center;
+    padding:2px 5px 4px 5px;
+    font-weight: 700;
+}
+main h4{
+    padding: 2px 5px 4px 5px;
+    font-weight: 700;
+    text-align: center;
+}
+.input{
+   width: 700px;
+   height: 35px;
+   border: none;
+   border-radius: 5px;
+   outline: none;
+   margin-top: 25px;
+   font-size: 1.2rem;
+   border: 1px solid gray;
+}
+.input:hover{
+    border: 2px solid black;
+}
+.btn{
+    height: 35px;
+    width: 50px;
+    border-radius: 5px;
+    border: none;
+    padding: 2px;
+    font-size: 1.2rem;
+    position: fixed;
+    margin-top: 25px;
+    margin-left: 2px;
+    border: 1px solid gray;
+}
+.btn:hover{
+    border: 2px solid black;
+}
+.newdiv{
+    margin-top: 10px;
+    width: 700px;
+    height: fit-content;
+    font-size: 1.2rem;
+    padding: 10px;
+    background-color: aliceblue;
+    border-radius: 5px;
+    border: 2px solid black;
+    display: flex;
+    justify-content: space-between;
+    color: black;
+
+}
+.crossicon:hover{
+    border: 2px solid black;
+    font-size: 1.5rem;
+}
+
+

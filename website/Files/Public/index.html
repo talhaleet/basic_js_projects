@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>techinvolvers</title>
+<link rel=icon href=img_Assets/Logo.webp>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src=https://cdn.jsdelivr.net/npm/typed.js@2.0.12></script>
+<link href=https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css rel=stylesheet integrity=sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH crossorigin=anonymous>
+<script src=https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js integrity=sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin=anonymous referrerpolicy=no-referrer>
+<link rel=stylesheet href=index.css>
+<link rel="stylesheet" href="Animation.css">
+<link rel="stylesheet" href="Responsive.css">
+</head>
+<body>
+
+ <div id="loader"></div>
+
+<nav class=navbar>
+<div class=nav-logo>
+<a href=#home><img src=img_Assets/Logo.webp alt=Logo></a>
+</div>
+<div class=nav-toggle id=nav-toggle>
+<span class=bar></span>
+<span class=bar></span>
+<span class=bar></span>
+</div>
+<div class=nav-links id=nav-links>
+<a href=#course class=nav-link>Courses</a>
+<a href=#Portfolio class=nav-link>Portfolio</a>
+<a href=#team class=nav-link>Team</a>
+<a href=#events class=nav-link>Events</a>
+<a href=#competitions class=nav-link>Competitions</a>
+<a href=#certificates class=nav-link>certificates</a>
+<a href=#contact class=nav-link>Contact</a>
+</div>
+</nav>
+<section class=Home-section id=home>
+<div id=carouselExample class="carousel slide" data-bs-ride=carousel>
+<div class=carousel-inner>
+<div class="carousel-item active">
+<img src=img_Assets/Slide.webp class="d-block w-100" alt="Slide 1">
+<div class=slide-text>
+<h1 class=home-hed>
+Welcome to <span class=slide-span>Techinvolvers</span>
+</h1>
+<p>
+Empowering students with free, high-quality courses and certifications
+</p>
+<details>
+<summary>More About Tech Involvers</summary>
+<p>Tech involvers is the community which Empowering students with free, high-quality courses and certifications</p>
+</details>
+</div>
+</div>
+</div>
+<div class=carousel-item>
+<img src=img_Assets/Slide2.webp  class="d-block w-100" alt="Slide 2">
+<div class=slide-text>
+<h1><span class=slide-span>Events & Networking Opportunities</span></h1>
+<p>Connect and collaborate at our innovative events.</p>
+</div>
+</div>
+<div class=carousel-item>
+<img src=img_Assets/Slide3.webp class="d-block w-100" alt="Slide 3">
+<div class=slide-text>
+<h1>
+Knowledge <span class=slide-span>through Free Courses</span>
+</h1>
+<p>
+Learn free courses and certificates
+</p>
+</div>
+</div>
+</div>
+<button class=carousel-control-prev type=button data-bs-target=#carouselExample data-bs-slide=prev>
+<span class=carousel-control-prev-icon aria-hidden=true></span>
+<span class=visually-hidden>Previous</span>
+</button>
+<button class=carousel-control-next type=button data-bs-target=#carouselExample data-bs-slide=next>
+<span class=carousel-control-next-icon aria-hidden=true></span>
+<span class=visually-hidden>Next</span>
+</button>
+
+</section>
+<section class=course-section id=course>
+<div class="heading text-center">
+<h1>Our Courses</h1>
+<p>
+Join our community for expert-led courses,
+</p>
+<span class=text></span>
+</div>
+<div id=courseCarousel class="carousel slide" data-ride=carousel data-interval=false>
+<div class=carousel-inner>
+<div class="carousel-item active">
+<div class=courses-list>
+<div class=course>
+<i class="fa-brands fa-html5 icon" id=html></i>
+<h3 style=color:#00008b>Full Stack Web Development</h3>
+<p>
+Join our Full Stack Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+<div class=course>
+<i class="fa-brands fa-css3-alt icon" id=css></i>
+<h3 style=color:#00008b>Frontend Web Development</h3>
+<p>
+Join our Frontend Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-solid fa-pen-to-square icon" id=graphic></i>
+<h3 style=color:#00008b>Mobile Graphics & UX/UI</h3>
+<p>
+Join our Mobile Graphics & UX/UI course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-solid fa-laptop icon" id=cyber></i>
+<h3 style=color:#00008b>Cyber Security Advance Course</h3>
+<p>
+Join our Cyber Security course advance course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+</div>
+</div>
+<div class=carousel-item>
+<div class=courses-list>
+<div class=course>
+<i class="fa-brands fa-js icon"></i>
+<h3 style=color:#00008b>JavaScript Development</h3>
+<p>
+Join our JavaScript Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-react icon"></i>
+<h3 style=color:#00008b>React Development</h3>
+<p>
+Join our React Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-node-js icon"></i>
+<h3 style=color:#00008b>Node.js Development</h3>
+<p>
+Join our Node.js Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-angular icon"></i>
+<h3 style=color:#00008b>Angular Development</h3>
+<p>
+Join our Angular Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+</div>
+</div>
+<div class=carousel-item>
+<div class=courses-list>
+<div class=course>
+<i class="fa-brands fa-python icon"></i>
+<h3 style=color:#00008b>Python Development</h3>
+<p>
+Join our Python Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-java icon"></i>
+<h3 style=color:#00008b>Java Development</h3>
+<p>
+Join our Java Development course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-database icon"></i>
+<h3 style=color:#00008b>Database Management</h3>
+<p>
+Join our Database Management course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+<div class=course>
+<i class="fa-brands fa-cloud icon"></i>
+<h3 style=color:#00008b>Cloud Computing</h3>
+<p>
+Join our Cloud Computing course to become a pro, led by skilled professionals.
+</p>
+<a href=#>Learn More</a>
+</div>
+</div>
+</div>
+</div>
+<a class=carousel-control-prev href=#courseCarousel role=button data-slide=prev>
+<span class=carousel-control-prev-icon aria-hidden=true></span>
+<span class=sr-only></span>
+</a>
+<a class=carousel-control-next href=#courseCarousel role=button data-slide=next>
+<span class=carousel-control-next-icon aria-hidden=true></span>
+<span class=sr-only></span>
+</a>
+</div>
+</section>
+<section class="Project-section flex" id=Portfolio>
+<div class=left-text>
+<h2>Our Portfolio</h2>
+<p>Students Work on <span class=text3></span></p>
+</div>
+<div class=slider-container>
+<div class=gallery>
+<div class=box id=box1 style="background-image:url('img_Assets/Project1.webp')">
+Project-1
+</div>
+<div class=box id=box2 style="background-image:url('img_Assets/Project2.webp')">
+Project-2
+</div>
+<div class=box id=box3 style="background-image:url('img_Assets/Project3.webp')">
+Project-3
+</div>
+<div class=box id=box4 style="background-image:url('img_Assets/Project4.webp')">
+Project-4
+</div>
+<div class=box id=box5 style="background-image:url('img_Assets/Project5.webp')">
+Project-5
+</div>
+<div class=box id=box6 style="background-image:url('img_Assets/Project6.webp')">
+Project-6
+</div>
+<div class=box id=box7 style="background-image:url('img_Assets/Project7.webp')">
+Project-7
+</div>
+<div class=box id=box8 style="background-image:url('img_Assets/Project8.webp')">
+Project-8
+</div>
+<div class=box id=box9 style="background-image:url('img_Assets/Project9.webp')">
+Project-9
+</div>
+</div>
+<button class="arrow left">&#60;</button>
+<button class="arrow right">&#62;</button>
+</div>
+</section>
+<section class=team-section id=team>
+<div class=heading>
+<h1 style=color:#ecb818>Our Team</h1>
+<p>Meet with our experienced team members</p>
+</div>
+<div class=slider-container>
+<div class=cards>
+<div class=card_W style="background-image:url('img_Assets/Team1.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team2.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team9.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team4.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team3.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team10.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team11.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team14.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team7.webp')"></div>
+<div class=card_M style="background-image:url('img_Assets/Team8.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team5.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team12.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team13.webp')"></div>
+<div class=card_W style="background-image:url('img_Assets/Team6.webp')"></div>
+</div>
+<button class="arrow left">&#60;</button>
+<button class="arrow right">&#62;</button>
+</div>
+</section>
+<section class=events-section id=events>
+<div class=events-heading>
+<h1>Our Events</h1>
+<p>Connect and collaborate at our innovative events.</p>
+</div>
+<div class=events-container>
+<button class="events-nav-button events-prev-button">&lt;</button>
+<div class=events-slider>
+<div class=events-card-lists>
+<div class=events-item>
+<img src=img_Assets/tech1.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>Techon-0.1 01/06/2024</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/tech2.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>Techon-0.2 11/08/2024</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/web.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>Web-Course Past-Course</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/Graphic.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>Mobile-Graphics Current</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/clanguage.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>C-language Past-Course</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/online.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>Blog-1 Past-Blog</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+<div class=events-item>
+<img src=img_Assets/oop.webp alt=events_img>
+<div class=Events>
+<div class=Event-Details><p>OOP-Course Past-Course</p></div>
+<div class=Event-btn> <button type=submit class="btn btn-primary">
+<a href=#>Apply</a>
+</button></div>
+</div>
+</div>
+</div>
+</div>
+<button class="events-nav-button events-next-button">&gt;</button>
+</div>
+</section>
+<section class=competitions-section id=competitions>
+<div class=heading>
+<h1>Position Holder Students</h1>
+<h3><span class=text5></span></h3>
+</div>
+<div class=card-container>
+<button class="nav-button prev-button">&lt;</button>
+<div class=card-lists>
+<div class=card style="background-image:url('img_Assets/Tech1\(1\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech1-\(2\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech1\(3\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2\(1\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2\(2\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech1-\(2\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/tech2\(3\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2-\(4\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2\(4\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2\(5\).webp')"></div>
+<div class=card style="background-image:url('img_Assets/Tech2-\(5\).webp')"></div>
+</div>
+<button class="nav-button next-button">&gt;</button>
+</div>
+</section>
+<section class=certificate-section id=certificates>
+<div class=heading>
+<h2 id=certificates-title>Certificates</h2>
+<h3 id=certificates-subtitle><span class=text6></span></h3>
+</div>
+<div class=card-container id=card-container>
+<button id=prev-btn class="nav-button prev-button">&lt;</button>
+<div id=card-lists class=card-lists>
+<div class=card style="background-image:url('img_Assets/certificate1.webp')" id=card-1></div>
+<div class=card style="background-image:url('img_Assets/certificate2.webp')" id=card-2></div>
+<div class=card style="background-image:url('img_Assets/certificate3.webp')" id=card-3></div>
+<div class=card style="background-image:url('img_Assets/certificate4.webp')" id=card-4></div>
+<div class=card style="background-image:url('img_Assets/certificate5.webp')" id=card-5></div>
+<div class=card style="background-image:url('img_Assets/certificate6.webp')" id=card-6></div>
+<div class=card style="background-image:url('img_Assets/certificate7.webp')" id=card-7></div>
+<div class=card style="background-image:url('img_Assets/certificate8.webp')" id=card-8></div>
+</div>
+<button id=next-btn class="nav-button next-button">&gt;</button>
+</div>
+</section>
+<section class=contact-section id=contact>
+<div class=container>
+<div class="contact-heading text-center mb-5">
+<h1>Contact Us</h1>
+<p>Contact Us On Social Media</p>
+</div>
+<div class=row>
+<div class="col-md-6 col-lg-4 mb-4">
+<form class="form bg-light p-4 rounded shadow-sm" action=/ method=post id=contactForm>
+<input name=personName placeholder="Your Name" required class="form-control mb-3">
+<input name=username type=email placeholder="Your Email" required class="form-control mb-3">
+<input name=subject placeholder="Your Subject" required class="form-control mb-3">
+<textarea name=message cols=30 rows=5 placeholder="Message here!" class="form-control mb-3"></textarea>
+<button type=submit class="btn btn-primary">
+Send Message
+</button>
+</form>
+</div>
+<div class="col-md-6 col-lg-4 mb-4">
+<div class="contact-info bg-light p-4 rounded shadow-sm">
+<h3>Contact Info</h3>
+<p>&#128172; Email: techinvolvers@gmail.com</p>
+<p>&#128241; Web: techinvolvers.com</p>
+<p>&#127968; Location: Lahore, Pakistan</p>
+<div class="social-icons text-center mt-4">
+<a href="https://www.facebook.com/profile.php?id=61561911563642" target=_blank class="btn btn-social"><i class="fa-brands fa-facebook"></i></a>
+<a href=https://www.instagram.com/tech_involvers/ target=_blank class="btn btn-social"><i class="fa-brands fa-instagram"></i></a>
+<a href=https://www.linkedin.com/company/tech-involvers/ target=_blank class="btn btn-social"><i class="fa-brands fa-linkedin"></i></a>
+<a href=http://www.youtube.com/@TechInvolvers target=_blank class="btn btn-social"><i class="fa-brands fa-youtube"></i></a>
+<a href=https://chat.whatsapp.com/Ca9JlwASDsq8PRPThHwv33 target=_blank class="btn btn-social"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+<div class="col-md-12 col-lg-4 mb-4">
+<div class="working-hours bg-light p-4 rounded shadow-sm">
+<h3>Working Hours</h3>
+<p>Thursday: 9:00 am to 10:15 pm</p>
+<p>Friday: 9:00 am to 10:15 pm</p>
+<p>Saturday: 9:00 am to 10:15 pm</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="text-center text-lg-start text-white">
+<div class="container p-4 pb-0">
+<section>
+<div class=row>
+<div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+<h4 class="text-uppercase mb-4 font-weight-bold" style=color:#ecb818>
+Techinvolvers
+</h4>
+<p>
+Techinvolvers is a community for students that help them to Learn courses and get certificates.
+</p>
+</div>
+<hr class="w-100 clearfix d-md-none">
+<div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+<h6 class="text-uppercase mb-4 font-weight-bold">Products</h6>
+<p>
+<a class=text-white href=#home>Techinvolvers</a>
+</p>
+<p>
+<a class=text-white href=#certificates>Certificates</a>
+</p>
+<p>
+<a class=text-white href=#course>Courses</a>
+</p>
+<p>
+<a class=text-white href=#events>Events</a>
+</p>
+</div>
+<hr class="w-100 clearfix d-md-none">
+<div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+<h6 class="text-uppercase mb-4 font-weight-bold">Useful links</h6>
+<p>
+<a class=text-white href=TextFiles/Developer.html target=_blank>Developer</a>
+</p>
+<p>
+<a class=text-white href=TextFiles/Terms.html target=_blank>Terms of use</a>
+</p>
+<p>
+<a class=text-white href=TextFiles/Privacy.html target=_blank>Privacy Policy</a>
+</p>
+<p>
+<a class=text-white href=TextFiles/Help.html target=_blank>Help</a>
+</p>
+</div>
+<hr class="w-100 clearfix d-md-none">
+<div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+<h6 class="text-uppercase mb-4 font-weight-bold">Contact</h6>
+<p><i class="fas fa-home mr-3"></i> Lahore,Pakistan</p>
+<p>
+<i class="fas fa-envelope mr-3"></i> techinvolvers@gmail.com
+</p>
+<p>
+<a style=color:#fff href=https://chat.whatsapp.com/Ca9JlwASDsq8PRPThHwv33 target=_blank class="btn btn-social"> <i class="fa-brands fa-whatsapp" style=font-size:20px;margin-left:-15px></i> Whatsapp</a>
+</p>
+<p>
+<a style=color:#fff href=https://www.instagram.com/tech_involvers/ target=_blank class="btn btn-social"><i class="fa-brands fa-instagram" style=font-size:20px;margin-left:-15px></i> Instagram</a>
+</p>
+</div>
+</div>
+</section>
+<hr class=my-3>
+<section class="p-3 pt-0">
+<div class="row d-flex align-items-center">
+<div class="col-md-7 col-lg-8 text-center text-md-start">
+<div class=p-3>
+© 2024 Copyright:
+<a class=text-white href=https://techinvolvers.com><span style=color:#ecb818>techinvolvers.com</span></a>
+</div>
+</div>
+
+
+<div class="col-md-5 col-lg-4 ml-lg-0 text-center text-md-end">
+<a href="https://www.facebook.com/profile.php?id=61561911563642" target=_blank class="btn btn-outline-light btn-floating m-1" class=text-white role=button><i class="fab fa-facebook-f" style=color:#ecb818></i></a>
+<a href=https://www.linkedin.com/company/tech-involvers/ target=_blank class="btn btn-outline-light btn-floating m-1class" class=text-white role=button><i class="fa-brands fa-linkedin" style=color:#ecb818></i>
+</a>
+<a href=https://chat.whatsapp.com/Ca9JlwASDsq8PRPThHwv33 target=_blank class="btn btn-outline-light btn-floating m-1" class=text-white role=button><i class="fa-brands fa-whatsapp" style=color:#ecb818></i></a>
+<a href=https://www.instagram.com/tech_involvers/ target=_blank class="btn btn-outline-light btn-floating m-1" class=text-white role=button><i class="fab fa-instagram" style=color:#ecb818></i></a>
+</div>
+</div>
+</section>
+</div>
+</footer>
+
+
+
+<script src=https://code.jquery.com/jquery-3.5.1.min.js></script>
+<script src=https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js></script>
+<script src=https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js></script>
+<script src=index.js></script>
+</body>
+</html>

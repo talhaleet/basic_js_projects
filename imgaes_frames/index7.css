@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+:root{
+    --primary-text-color: white;
+    --secondary-font-size:1.1rem;
+    --background-color: linear-gradient(to right, rgb(19, 48, 19), rgb(10, 39, 10));
+    
+}
+
+.flex{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.container{
+    height: 100vh;
+    background:var(--background-color);
+    
+   
+
+}
+
+.left-text{
+    flex-basis: 30%;
+    margin: 100px;
+}
+.gallery{
+    flex-basis: 50%;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-auto-rows: 120px;
+    gap: 10px;
+}
+.row-2{
+    grid-row: span 2;
+}
+.col-2 {
+    grid-column: span 2;
+}
+.box{
+    background-size: cover;
+    background-color: rgb(63, 61, 61);
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-position: top;
+    background-blend-mode: multiply;
+    transition: all 1s ease-in-out;
+    cursor: pointer;
+    font-size: var(--secondary-font-size);
+
+
+
+
+}
+.box:hover{
+    background-position: center;
+    background-color: #999;
+    box-shadow: 2px 2px 5px #fff;
+}
+
+.left-text h2{
+    text-align: center;
+    color: var(--primary-text-color);
+    padding: 10px;
+    font-size: 3rem;
+}
+.left-text p{
+    font-size: var(--secondary-font-size);
+    text-align: center;
+    color: var(--primary-text-color);
+    
+}
+

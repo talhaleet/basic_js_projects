@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer</title>
+</head>
+<style>
+
+    body{
+        background-image: repeating-linear-gradient(135deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 10px, transparent 10px, transparent 11px), repeating-linear-gradient(22.5deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 10px, transparent 10px, transparent 11px), linear-gradient(90deg, hsl(194, 74%, 56%), hsl(266, 74%, 56%), hsl(338, 74%, 56%), hsl(50, 74%, 56%), hsl(122, 74%, 56%));
+        color: #fff;
+    }
+
+
+  .developer-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+ 
+  .developer-info {
+    display: flex;
+    align-items: center;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    background-color: #333;
+  }
+
+  .developer-img {
+    width: 150px;
+    height: 150px;
+    margin-right: 20px;
+
+  }
+
+  .developer-details h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #f9b625;
+  }
+
+  .developer-details p {
+    margin: 5px 0;
+    color: #ccc;
+  }
+
+  .social-links {
+    margin-top: 15px;
+  }
+
+  .social-link, .contact-link {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 20px;
+    color: #fff;
+    background-color: #f9b625;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+
+  .social-link:hover, .contact-link:hover {
+    background-color: #e69b1f;
+  }
+
+  @media (max-width: 768px) {
+    .developer-info {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .developer-img {
+      margin-bottom: 15px;
+    }
+  }
+</style>
+<body>
+
+  <div class="developer-section">
+    <div class="developer-info">
+      <img src="MyImg.jpg" alt="img" class="developer-img">
+      <div class="developer-details">
+        <h2>Muhammad Talha</h2>
+        <p>Developer of <strong>Techinvolvers</strong> - A thriving community.</p>
+        <p>Skills: HTML, CSS, JavaScript, React, Node.js, SQL, Graphic Design.</p>
+        <div class="social-links">
+          <a href="mailto:mtalha0804@gmail.com" class="contact-link" target="_blank">Contact Me</a>
+          <a href="https://www.instagram.com/itx.talha_0804/" class="social-link" target="_blank">Instagram</a>
+          <a href="https://github.com/talha0804/" class="social-link" target="_blank">Github</a>
+          <a href="http://www.linkedin.com/in/mtalha0804" class="social-link" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</body>
+</html>

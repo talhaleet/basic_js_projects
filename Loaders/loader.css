@@ -1,0 +1,29 @@
+.main{
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    border: 10px solid black;
+    border-top: 10px solid blue;
+    animation: loader 1s ease-in-out infinite normal;
+   
+}
+@keyframes loader{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+body{
+    background-color: yellow;
+}
+.main2 {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    border: 10px solid red;
+    border-top: 10px solid green;
+    animation: loader 1s ease-in-out infinite normal;
+    
+}

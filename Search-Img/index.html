@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+
+    }
+    body{
+        background: #392297;
+        color: #fff;
+    }
+    h1{
+        text-align: center;
+        margin: 100px auto 50px;
+        font-weight: 600;
+    }
+    form{
+        width: 90%;
+        max-width: 600px;
+        margin: auto;
+        height: 80px;
+        background: #434989;
+        display: flex;
+        align-items: center;
+        border-radius: 8px;
+    }
+    form input{
+       flex:1;
+       height: 100%;
+       border: 0;
+       outline: 0;
+       background: transparent;
+       color: #fff;
+       font-size: 19px;
+       padding: 0 30px;
+
+    }
+    form button{
+        padding: 0 40px;
+        height: 100%;
+        background-color: #ff3929;
+        color: #fff;
+        font-size: 20px;
+          border: 0;
+       outline: 0;
+       border-top-right-radius: 8px;
+       border-bottom-right-radius: 8px;
+       cursor: pointer;
+    }
+    ::placeholder{
+        color: #fff;
+        font-size: 19px;
+    }
+    #more-btn{
+        margin-left: 20px;
+        cursor: pointer;
+        font-size: 19px;
+        color: #fff;
+        background-color: #ff3929;
+        border: 0;
+        outline: 0;
+        margin: 10px auto 100px;
+        display: none;
+        padding: 10px 20px;
+
+    }
+    #result{
+        width: 80%;
+        margin: 100px auto 50px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-gap: 40px;
+    }
+    #result img{
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform.3s;
+    }
+</style>
+<body>
+    <h1>Img Search Engine</h1>
+    <form action="" id="Search-form">
+        <input type="text" id="Search-box" placeholder="search anything here...">
+        <button>Serach</button>
+    </form>
+
+    <div id="result"></div>
+    <button id="more-btn">Show More</button>
+
+
+
+    <script>
+        let page=1;
+        let keyword='';
+        let acessKey='1nlYHPQqH8-1nNeh0O-OyTvOEkx5Io45jWnCY3wxvWE'
+       
+       const searchBox = document.getElementById("Search-box");
+       const searchForm = document.getElementById("Search-form");
+       const Serachresult = document.getElementById("result");
+       const moreBtn = document.getElementById("more-btn");
+    async function serachImages(){
+          keyword=searchBox.value;
+          const URL = `https://api.unsplash.com/search/photos?page=1&query=${page}&query=${keyword}&client_id=${acessKey}&per_page=${12}`;
+          const response = await fetch(URL);
+          const data = await response.json();
+
+          const results=data.results;
+           if(page===1){
+            result.innerHTML='';
+           }
+          results.map((result)=>{
+            const img = document.createElement('img');
+            img.src=result.urls.small;
+            const imgsLinks=document.createElement('a');
+            imgsLinks.href=result.links.html;
+            imgsLinks.target="_blank";
+            imgsLinks.appendChild(img);
+            Serachresult.appendChild(imgsLinks);
+            
+          });
+        moreBtn.style.display='block';
+
+    }
+
+    searchForm.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        page=1;
+        serachImages();
+    });
+
+    moreBtn.addEventListener('click',(e)=>{
+        page++;
+        serachImages();
+        if(page>1){
+            moreBtn.style.display='none';
+        }
+    });
+
+
+
+
+
+    </script>
+
+
+
+
+
+
+    
+
+
+
+
+</body>
+</html>
